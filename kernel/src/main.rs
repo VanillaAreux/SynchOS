@@ -2,6 +2,8 @@
 #![no_main]
 
 mod desktop;
+#[path = "arch/x86_64/pci.rs"]
+mod pci;
 
 use core::panic::PanicInfo;
 use limine::{
@@ -47,7 +49,8 @@ pub extern "C" fn _start() -> ! {
                     blue_bits: framebuffer.blue_mask_size,
                 };
 
-                desktop::draw_desktop(&display);
+                let nvidia_detected = pci::find_nvidia().is_some();
+                desktop::draw_desktop(&display, nvidia_detected);
             }
         }
     }
