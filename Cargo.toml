@@ -1,0 +1,16 @@
+[package]
+name = "synchos-kernel"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+limine = "0.6.5"
+
+[profile.dev]
+panic = "abort"
+
+[profile.release]
+panic = "abort"
+opt-level = 2
+lto = true
+codegen-units = 1
