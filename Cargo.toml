@@ -3,6 +3,12 @@ name = "synchos-kernel"
 version = "0.1.0"
 edition = "2024"
 
+[[bin]]
+name = "synchos-kernel"
+path = "kernel/src/main.rs"
+test = false
+bench = false
+
 [dependencies]
 limine = "0.6.5"
 
