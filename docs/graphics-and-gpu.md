@@ -10,7 +10,7 @@ The current desktop is a static framebuffer composition. It does not yet have a 
 
 ## NVIDIA compatibility: honest status
 
-**Current:** Basic display output can work on an NVIDIA-equipped computer when UEFI GOP (or the bootloader's framebuffer handoff) has already initialized the display and exposes a supported 32-bit framebuffer. This is firmware-provided scanout, not an NVIDIA kernel driver.
+**Current:** SynchOS now scans conventional PCI configuration space for NVIDIA vendor ID `0x10DE` and reports detection in the desktop. Basic display output can work on an NVIDIA-equipped computer when UEFI GOP (or the bootloader's framebuffer handoff) has already initialized the display and exposes a supported 32-bit framebuffer. This is firmware-provided scanout, not an NVIDIA kernel driver. The PCI scan is identification only; it does not initialize the GPU or use its BARs.
 
 **Not implemented:** Native NVIDIA device initialization, modesetting, VRAM management, power management, multi-monitor support, or 2D/3D acceleration. The existence of an NVIDIA GPU does not currently mean SynchOS has a native NVIDIA driver.
 
@@ -19,7 +19,7 @@ The proprietary NVIDIA Linux driver and NVIDIA's open Linux kernel modules are n
 ## Driver roadmap
 
 1. **Framebuffer fallback (current):** Use UEFI GOP/Limine framebuffer so the desktop can appear without a native GPU driver.
-2. **PCI discovery:** Enumerate PCI/PCIe devices, identify NVIDIA vendor/device IDs, inspect BARs and capabilities, and log hardware safely.
+2. **PCI discovery (initial):** Scan conventional PCI configuration space for NVIDIA vendor/device IDs. Next: enumerate and validate BARs/capabilities, bridge topology and PCIe extended configuration space.
 3. **Memory and DMA foundations:** Implement physical page allocation, IOMMU awareness, DMA mapping and safe MMIO access before touching GPU registers.
 4. **Display driver interface:** Define device-independent scanout, framebuffer allocation, mode enumeration and synchronization interfaces.
 5. **NVIDIA bring-up research:** Select supported GPU generations and document public hardware interfaces, firmware requirements and licensing constraints. Start with a narrowly scoped display-only device implementation.
