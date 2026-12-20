@@ -90,7 +90,7 @@ fn channel(value: u8, bits: u8, shift: u8) -> u32 {
     (((value as u32 * max + 127) / 255) << shift)
 }
 
-pub fn draw_desktop(display: &Display) {
+pub fn draw_desktop(display: &Display, nvidia_detected: bool) {
     let w = display.width;
     let h = display.height;
     if w < 640 || h < 480 { 
@@ -139,6 +139,8 @@ pub fn draw_desktop(display: &Display) {
     display.text(card_x + px(44), card_y + px(100), "YOUR COMPUTER. YOUR OS. YOUR RULES.", px(2), (103, 226, 211));
     display.text(card_x + px(44), card_y + px(170), "GRAPHICAL FRAMEBUFFER DESKTOP", px(1), (190, 202, 218));
     display.text(card_x + px(44), card_y + px(198), "INPUT, WINDOWS AND GPU ACCELERATION ARE IN DEVELOPMENT.", px(1), (190, 202, 218));
+    let gpu_status = if nvidia_detected { "NVIDIA GPU DETECTED - USING FIRMWARE DISPLAY" } else { "GPU DISPLAY: FIRMWARE FRAMEBUFFER" };
+    display.text(card_x + px(44), card_y + px(222), gpu_status, px(1), (190, 202, 218));
     display.rect(card_x + px(44), card_y + px(252), card_w.saturating_sub(px(88)), px(2), (65, 82, 105));
     display.text(card_x + px(44), card_y + px(275), "SYSTEM ONLINE  |  EARLY DEVELOPMENT", px(1), (103, 226, 211));
 
