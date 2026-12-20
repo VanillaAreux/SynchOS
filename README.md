@@ -4,12 +4,14 @@ SynchOS is an independent x86_64 operating system being built from scratch in Ru
 
 ## Current milestone
 
-The first milestone is a bootable Limine-based kernel that takes control after the bootloader, requests a framebuffer, clears the display, and draws a simple SynchOS splash screen.
+The current milestone is a Limine-based Rust kernel that takes control after the bootloader, requests a framebuffer, and draws an early resolution-aware SynchOS desktop shell. The shell is a static framebuffer UI prototype, not yet a complete interactive desktop.
 
 - **Architecture:** x86_64
 - **Kernel language:** Rust (`no_std`)
 - **Boot protocol:** Limine (UEFI and BIOS)
-- **Initial graphics:** Limine framebuffer, direct pixel drawing
+- **Initial graphics:** Limine framebuffer, resolution-aware 2D drawing and bitmap text
+- **Desktop target:** 1920x1080 baseline, with larger supplied framebuffer modes supported
+- **GPU fallback:** Firmware-initialized framebuffer; native NVIDIA driver and acceleration are not implemented
 - **Test environment:** QEMU
 
 Limine is only the bootloader/protocol implementation. The kernel and all operating-system functionality are SynchOS code.
@@ -62,7 +64,8 @@ The ISO is written to `build/synchos.iso`.
 
 ```text
 .cargo/             Cargo target and linker settings
-kernel/src/         Bare-metal Rust kernel
+kernel/src/         Bare-metal Rust kernel and desktop renderer
+docs/               Graphics and GPU support roadmap
 limine/             Locally extracted Limine binary release (not committed)
 limine.conf         Boot menu configuration
 linker.ld           Kernel ELF linker layout
@@ -72,13 +75,15 @@ Makefile            Build, ISO and QEMU targets
 ## Roadmap
 
 1. [x] Establish the independent Rust kernel repository and boot scaffold.
-2. [ ] Verify first boot in QEMU and draw the SynchOS splash screen.
+2. [ ] Compile and verify the desktop shell in QEMU at 1920x1080 and 4K.
 3. [ ] Add serial logging, CPU exception handling and interrupts.
 4. [ ] Add physical and virtual memory management.
-5. [ ] Build a 2D graphics layer, font renderer and input drivers.
-6. [ ] Build the window manager and graphical desktop.
-7. [ ] Add storage, filesystems, processes, networking and applications.
+5. [ ] Add keyboard/mouse input, display mode selection and a compositor.
+6. [ ] Build a real window manager, taskbar, launcher and settings app.
+7. [ ] Add PCI discovery and NVIDIA GPU identification.
+8. [ ] Implement native display support and later GPU acceleration for selected NVIDIA generations.
+9. [ ] Add storage, filesystems, processes, networking and applications.
 
 ## Status
 
-Early development. The initial scaffold has not yet been compiled or boot-tested; the first local build is the next verification step.
+Early development. The desktop renderer has been committed but has not yet been compiled or boot-tested. NVIDIA support currently means only the potential use of a firmware-initialized framebuffer; native NVIDIA drivers and acceleration are future work. See [Graphics and GPU support](docs/graphics-and-gpu.md).
