@@ -11,7 +11,7 @@ The current milestone is a Limine-based Rust kernel that takes control after the
 - **Boot protocol:** Limine (UEFI and BIOS)
 - **Initial graphics:** Limine framebuffer, resolution-aware 2D drawing and bitmap text
 - **Desktop target:** 1920x1080 baseline, with larger supplied framebuffer modes supported
-- **GPU fallback:** Firmware-initialized framebuffer; native NVIDIA driver and acceleration are not implemented
+- **GPU fallback:** Firmware-initialized framebuffer plus initial NVIDIA PCI vendor/device detection; native driver and acceleration are not implemented
 - **Test environment:** QEMU
 
 Limine is only the bootloader/protocol implementation. The kernel and all operating-system functionality are SynchOS code.
@@ -80,8 +80,8 @@ Makefile            Build, ISO and QEMU targets
 4. [ ] Add physical and virtual memory management.
 5. [ ] Add keyboard/mouse input, display mode selection and a compositor.
 6. [ ] Build a real window manager, taskbar, launcher and settings app.
-7. [ ] Add PCI discovery and NVIDIA GPU identification.
-8. [ ] Implement native display support and later GPU acceleration for selected NVIDIA generations.
+7. [x] Add initial PCI discovery and NVIDIA GPU identification.
+8. [ ] Extend PCIe support, implement native display support and later GPU acceleration for selected NVIDIA generations.
 9. [ ] Add storage, filesystems, processes, networking and applications.
 
 ## Status
