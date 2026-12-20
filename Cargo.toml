@@ -11,7 +11,7 @@ bench = false
 
 [dependencies]
 limine = "0.6.5"
-font8x8 = { version = "0.3.1", default-features = false }
+font8x8 = { version = "0.3.1", default-features = false, features = ["unicode"] }
 
 [profile.dev]
 panic = "abort"
