@@ -38,7 +38,6 @@ impl Display {
         let y0 = y.min(self.height);
         let x1 = x.saturating_add(w).min(self.width);
         let y1 = y.saturating_add(h).min(self.height);
-        let color = self.color(rgb.0, rgb.1, rgb.2);
         for row in y0..y1 {
             for col in x0..x1 {
                 unsafe { self.pixels.add(row * self.pitch + col).write_volatile(color) };
@@ -67,7 +66,7 @@ impl Display {
             if let Some(glyph) = BASIC_FONTS.get(ch) {
                 for (row, bits) in glyph.iter().enumerate() {
                     for col in 0..8 {
-                        if bits & (1 << col) != 0 {
+                        if *bits & (1u8 << col) != 0 {
                             self.rect(x + col * scale, y + row * scale, scale, scale, rgb);
                         }
                     }
@@ -76,7 +75,6 @@ impl Display {
             x = x.saturating_add(9 * scale);
             if x >= self.width { break; }
         }
-        let _ = color;
     }
 
     pub fn line(&self, x: usize, y: usize, w: usize, h: usize, rgb: (u8, u8, u8)) {
